@@ -1,0 +1,5 @@
+std = "roblox"
+
+[lints]
+# ciphers use short math-y names on purpose
+shadowing = "allow"

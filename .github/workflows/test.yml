@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: syntax check every file
+        run: for f in $(find src tests -name '*.lua'); do luac5.1 -p "$f"; done
+      - name: cipher tests
+        run: lua5.1 tests/run.lua
+      - name: ui smoke test
+        run: lua5.1 tests/ui_smoke.lua
